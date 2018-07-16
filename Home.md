@@ -5,8 +5,9 @@
 欢迎来到有赞云 AppSDK 的 Wiki，在这里，你可以找到有关 AppSDK 的文档。另外，也可移步[有赞云官网](https://www.youzanyun.com/docs)查看。
 
 ## 目录
-* [接入指南](https://b.yzcdn.cn/youzanyun/appsdk/Youzan-SDK-Android-Doc-v6.3.5.pdf)
-
+* [接入指南](https://github.com/youzan/YouzanMobileSDK-Android/wiki/%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
+* [YouzanBrowser简介]
+* [YouzanClient简介]
 * [认证授权]
 * [对外开放事件]
 
