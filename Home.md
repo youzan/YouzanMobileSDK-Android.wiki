@@ -6,7 +6,7 @@
 
 ## 目录
 * [接入指南](https://github.com/youzan/YouzanMobileSDK-Android/wiki/%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
-* [YouzanBrowser简介]
+* [YouzanBrowser简介](https://github.com/youzan/YouzanMobileSDK-Android/wiki/YouzanBrowser%E7%AE%80%E4%BB%8B)
 * [YouzanClient简介]
 * [认证授权]
 * [对外开放事件]
