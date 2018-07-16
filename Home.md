@@ -5,7 +5,7 @@
 欢迎来到有赞云 AppSDK 的 Wiki，在这里，你可以找到有关 AppSDK 的文档。另外，也可移步[有赞云官网](https://www.youzanyun.com/docs)查看。
 
 ## 目录
-* [接入指南](接入指南.md)
+* [接入指南](接入指南)
 * [YouzanBrowser简介](YouzanBrowser简介.md)
 * [认证授权](认证授权.md)
 * [对外开放事件](开放时间.md)
