@@ -1,3 +1,23 @@
+<!-- TOC -->
+
+- [综述](#%E7%BB%BC%E8%BF%B0)
+- [自定义跳转](#%E8%87%AA%E5%AE%9A%E4%B9%89%E8%B7%B3%E8%BD%AC)
+- [YouzanClient](#youzanclient)
+    - [loadUrl(String url)](#loadurlstring-url)
+    - [reload()](#reload)
+    - [subscribe(Event event){#subscribe}](#subscribeevent-eventsubscribe)
+    - [sync(YouzanToken token)](#syncyouzantoken-token)
+    - [syncNot()](#syncnot)
+    - [getPageType()](#getpagetype)
+    - [pageGoBack()](#pagegoback)
+    - [pageCanGoBack()](#pagecangoback)
+    - [sharePage()](#sharepage)
+    - [receiveFile(int requestCode, Intent data)](#receivefileint-requestcode-intent-data)
+    - [getTitle()](#gettitle)
+    - [getUrl()](#geturl)
+
+<!-- /TOC -->
+
 # 综述 
 SDK提供了`YouzanBrowser`进行页面加载
 
@@ -65,16 +85,7 @@ mView.loadUrl(url);
 ***说明***:
 基于发布订阅模式设计的事件回调, 当用户进行操作触发相应事件开发者需要实现.
 
-现SDK内可供订阅的事件包括:
-
-* [认证事件](../event/auth-event.md)(必须实现)
-* [分享事件](../event/share-event.md)
-* [页面状态事件](../event/state-event.md)
-* [文件选择事件](../event/chooser-event.md)
-* [添加商品到购物车事件](../event/add-to-card-event.md)
-* [立即购买事件](../event/buy-now-event.md)
-* [结算事件](../event/add-up-event.md)
-* [支付完成事件](../event/payment-finsh-event.md)
+现SDK内可供订阅的事件见[开放事件](开放事件.md)
 
 ## sync(YouzanToken token)
 > 同步用户态
@@ -165,12 +176,12 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ***说明***:
 
-在页面加载完成后([页面状态事件](../event/state-event.md)), 调用本方法才会返回正确数据.
+在页面加载完成后([页面状态事件](开放事件.md)), 调用本方法才会返回正确数据.
 
 ## getUrl()
 > 获取当前页面的链接
 
 ***说明***:
 
-在页面加载完成后([页面状态事件](../event/state-event.md)), 调用本方法才会返回正确数据.
+在页面加载完成后([页面状态事件](开放事件.md)), 调用本方法才会返回正确数据.
 

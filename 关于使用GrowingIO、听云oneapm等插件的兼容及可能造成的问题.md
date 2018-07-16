@@ -6,7 +6,7 @@
 
 因此，以下做一些说明：
 
-1、GrowingIO会自己生成一个WebChromeClient将用户自己设置的WebChromeClient包装起来，具体调用方式:
+1、（注意：该条说明已经不适用于GrowingIO的Android 1.1.9，因为GrowingIO已经屏蔽了YouZanBrowser。所以也不会有兼容问题，但是GrowingIO也不能采集YouZanBrowser的数据了）GrowingIO会自己生成一个WebChromeClient将用户自己设置的WebChromeClient包装起来，具体调用方式:
 ```java  
 VdsAgent.setWebChromeClient((WebView)this, paramContext); // paramContext 是用户定义的WebChromeClient
 ```
