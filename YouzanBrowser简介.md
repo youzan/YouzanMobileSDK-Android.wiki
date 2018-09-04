@@ -29,7 +29,23 @@ YouzanBrowser的结构图, 如下所示:
 
 `YouzanBrowser`是自定义视图类, 开发者也可以在布局文件中使用:
 
-* YouzanBrowser
+* 腾讯X5版本的YouzanBrowser
+
+``` xml
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.youzan.androidsdkx5.YouzanBrowser
+        android:id="@+id/view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</FrameLayout>
+```
+
+* Android原生版本的YouzanBrowser
 
 ``` xml
 <FrameLayout
@@ -63,6 +79,7 @@ YouzanBrowser的结构图, 如下所示:
             }
         });
 ```
+***注意:当使用腾讯X5内核版本时，相关类的导包要注意使用腾讯x5的包***
 
 # YouzanClient
 YouzanBrowser实现了`YouzanClient`接口, 这里对这个通用对外调用接口进行说明.
