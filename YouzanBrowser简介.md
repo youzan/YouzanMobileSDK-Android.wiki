@@ -63,7 +63,7 @@ YouzanBrowser的结构图, 如下所示:
 
 > 下文使用`mView`表示`YouzanBrowser`的实例
 
-> 开始使用`YouzanBrowser`之前一般都需要注册事件，详情看 [事件](../event/README.md) 一件
+> 开始使用`YouzanBrowser`之前一般都需要注册事件，详情看 [事件](开放事件)
 
 # 自定义跳转
 `YouzanBrowser`实质上是一个[WebView](https://developer.android.com/reference/android/webkit/WebView.html)，支持`WebView`的所有操作，重写`shouldOverrideUrlLoading` 方法：
@@ -102,14 +102,14 @@ mView.loadUrl(url);
 ***说明***:
 基于发布订阅模式设计的事件回调, 当用户进行操作触发相应事件开发者需要实现.
 
-现SDK内可供订阅的事件见[开放事件](开放事件.md)
+现SDK内可供订阅的事件见[开放事件](开放事件)
 
 ## sync(YouzanToken token)
 > 同步用户态
 
 ***说明***:
 
-当[认证事件](../event/auth-event.md)被触发时, 开发者需要将认证信息拼装成`YouzanToken`对像通过`sync()`方法回传, 并在相应的页面进行刷新. SDK在获取`YouzanToken`后会进行本地缓存, 直到相关的认证信息失效后[认证事件](../event/auth-event.md)再次被触发再次自行同样的逻辑.
+当[认证事件](开放事件#认证事件absauthevent)被触发时, 开发者需要将认证信息拼装成`YouzanToken`对像通过`sync()`方法回传, 并在相应的页面进行刷新. SDK在获取`YouzanToken`后会进行本地缓存, 直到相关的认证信息失效后[认证事件](开放事件#认证事件absauthevent)再次被触发再次自行同样的逻辑.
 
 ## syncNot()
 
@@ -117,7 +117,7 @@ mView.loadUrl(url);
 
 ***说明***:
 
-当[认证事件](../event/auth-event.md)被触发时, 如果用户选择不登录，则需调用`syncNot()`方法告知SDK。SDK内部会将当前页面重置或者回退。当`syncNot()`返回`false`时，需要外部处理。这意味着当前加载页面一定需要登录，如果不登录就不能进入，此时需要将当面界面`finish`.
+当[认证事件](开放事件#认证事件absauthevent)被触发时, 如果用户选择不登录，则需调用`syncNot()`方法告知SDK。SDK内部会将当前页面重置或者回退。当`syncNot()`返回`false`时，需要外部处理。这意味着当前加载页面一定需要登录，如果不登录就不能进入，此时需要将当面界面`finish`.
 
 ## getPageType()
 > 获取当前页面类型
@@ -168,14 +168,14 @@ public void onBackPressed() {
 
 ***说明***:
 
-在页面加载完成后, 调用本方法会触发[分享事件](../event/share-event.md)以获取当前页面的分享信息.
+在页面加载完成后, 调用本方法会触发[分享事件](开放事件#分享事件absshareevent)以获取当前页面的分享信息.
 
 ## receiveFile(int requestCode, Intent data)
 > 传入文件选择数据
 
 ***说明***:
 
-当前[文件选择事件](../event/chooser-event.md)被触发时, 开发者去实现具体的打开文件选择器. 如果是在新的页面打开文件选择器, 则需要在`onActivityResult`中回传数据. 代码实践如下:
+当前[文件选择事件](开放事件#文件选择事件abschooserevent)被触发时, 开发者去实现具体的打开文件选择器. 如果是在新的页面打开文件选择器, 则需要在`onActivityResult`中回传数据. 代码实践如下:
 
 ``` java
 @Override
@@ -193,12 +193,12 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ***说明***:
 
-在页面加载完成后([页面状态事件](开放事件.md)), 调用本方法才会返回正确数据.
+在页面加载完成后([页面状态事件](开放事件#页面状态事件absstateevent)), 调用本方法才会返回正确数据.
 
 ## getUrl()
 > 获取当前页面的链接
 
 ***说明***:
 
-在页面加载完成后([页面状态事件](开放事件.md)), 调用本方法才会返回正确数据.
+在页面加载完成后([页面状态事件](开放事件#页面状态事件absstateevent)), 调用本方法才会返回正确数据.
 
