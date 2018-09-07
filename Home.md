@@ -6,6 +6,7 @@
 
 ## 目录
 * [接入指南](接入指南)
+* [基于原生WebView的开店SDK切换到X5版本注意事项](基于原生WebView的开店SDK切换到X5版本注意事项)
 * [YouzanBrowser简介](YouzanBrowser简介)
 * [认证授权](认证授权)
 * [对外开放事件](开放事件)
