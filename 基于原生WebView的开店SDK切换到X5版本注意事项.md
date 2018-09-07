@@ -1,5 +1,5 @@
 # 综述
-basic版本基于系统原生WebView提供服务，在兼容性与性能上相对较差，尤其是在视频播放方面。所以我们提供了集成x5内核版本的开店SDK。X5内核详细信息见https://x5.tencent.com/tbs/index.html。在兼容性，安全性，性能等方面有很大的提升。
+basic版本基于系统原生WebView提供服务，在兼容性与性能上相对较差，尤其是在视频播放方面。所以我们提供了集成x5内核版本的开店SDK。X5内核详细信息见[X5官方文档](https://x5.tencent.com/tbs/index.html)。在兼容性，安全性，性能等方面有很大的提升。
 
 # 切换版本的步骤
 1. 替换依赖的库
@@ -39,7 +39,7 @@ android {
 
 将原来的<com.youzan.androidsdk.basic.YouzanBrowser>替换为<com.youzan.androidsdkx5.YouzanBrowser>
 
-5. 因为X5内核使用的WebView与原生的WebView导入包的路径不同，所以需要重新导包。同时注意：x5的使用的WebView相关的类与原生的WebView使用的相关类的包路径也是一致的，所以要同时修改。具体信息见https://x5.tencent.com/tbs/guide/sdkInit.html。不要使用类似的如下代码：
+5. 因为X5内核使用的WebView与原生的WebView导入包的路径不同，所以需要重新导包。同时注意：x5的使用的WebView相关的类与原生的WebView使用的相关类的包路径也是一致的，所以要同时修改。具体信息见[X5官方接入文档](https://x5.tencent.com/tbs/guide/sdkInit.html)。不要使用类似的如下代码：
 ``` java
 import android.*;
 
