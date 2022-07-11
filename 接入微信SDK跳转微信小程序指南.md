@@ -18,6 +18,13 @@ YouzanSDK.init(
 在上述已配置通过微信Open SDK接入的方式下，用户在H5下单支付页面选择微信支付后，SDK会通过代理方法中 YouzanBrowser 的 AbsWxPayEvent 事件告知到开发者需要进行微信小程序的跳转，并且在response参数里携带对应跳转参数，示例代码如下：
 ```
 YouzanBrowser().subscribe(new AbsWxPayEvent() {
+    /**
+     * 小程序调试类型
+     * 	0: release
+     * 	1: test
+     * 	2: preview
+     * 	参考 com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram.Req.MINIPTOGRAM_TYPE_RELEASE、MINIPROGRAM_TYPE_TEST、MINIPROGRAM_TYPE_PREVIEW
+     */
     @Override
     public void call(Context context, WxPayModel wxPayModel) {
         Log.e(TAG, "AbsWxPayEvent:" + wxPayModel);
@@ -46,9 +53,10 @@ fun jumpToWechat(context: Context, appId: String, path: String, miniprogramType:
         Toast.makeText(context, "小程序id为空，请检查！", Toast.LENGTH_SHORT).show()
         return
     }
-    //BBS小程序
+    // isWeiXinAvailable用于判断是否安装微信APP，请各自实现
     if (isWeiXinAvailable(context)) {
-        val api = WXAPIFactory.createWXAPI(context, WXConstants.APP_ID)
+        // 此处wxd5735fxxxxxxxxxx请使用各自APP申请到的微信appId
+        val api = WXAPIFactory.createWXAPI(context, "wxd5735fxxxxxxxxxx")
         val req = WXLaunchMiniProgram.Req()
         req.userName = appId
         if (!TextUtils.isEmpty(path)) {
@@ -76,7 +84,6 @@ public class WXEntryActivity extends BaseActivity implements IWXAPIEventHandler 
         if (resp != null) {
             // 小程序支付完成后，会有个支付结果页，这个页面有"返回商家"的按钮，点击后会触发onResp，可以在这里重新跳转回店铺页面，以达到返回商家APP的目的
             Intent intent = new Intent(WXEntryActivity.this, YouzanActivity.class);
-            intent.putExtra("url", "https://shopxxxxxx.m.youzan.com/xxx/xxx/xxx");
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
             finish();
