@@ -28,16 +28,7 @@ YouzanBrowser().subscribe(new AbsWxPayEvent() {
     @Override
     public void call(Context context, WxPayModel wxPayModel) {
         Log.e(TAG, "AbsWxPayEvent:" + wxPayModel);
-        if (TextUtils.equals(wxPayModel.getMiniprogramType(), "0")) {
-            WeChatUtils.INSTANCE.jumpToWechat(YouzanActivity.this, wxPayModel.getAppId(), wxPayModel.getPath(), WXLaunchMiniProgram.Req.MINIPTOGRAM_TYPE_RELEASE);
-
-        } else if (TextUtils.equals(wxPayModel.getMiniprogramType(), "1")) {
-            WeChatUtils.INSTANCE.jumpToWechat(YouzanActivity.this, wxPayModel.getAppId(), wxPayModel.getPath(), WXLaunchMiniProgram.Req.MINIPROGRAM_TYPE_TEST);
-
-        } else if (TextUtils.equals(wxPayModel.getMiniprogramType(), "2")) {
-            WeChatUtils.INSTANCE.jumpToWechat(YouzanActivity.this, wxPayModel.getAppId(), wxPayModel.getPath(), WXLaunchMiniProgram.Req.MINIPROGRAM_TYPE_PREVIEW);
-
-        }
+        WeChatUtils.INSTANCE.jumpToWechat(YouzanActivity.this, wxPayModel.getAppId(), wxPayModel.getPath(), Integer.parseInt(wxPayModel.getMiniprogramType()));
     }
 });
 ```
