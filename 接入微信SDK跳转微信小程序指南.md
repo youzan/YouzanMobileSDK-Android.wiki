@@ -68,10 +68,7 @@ public class WXEntryActivity extends BaseActivity implements IWXAPIEventHandler 
     public void onResp(BaseResp resp) {
         if (resp != null) {
             // 小程序支付完成后，会有个支付结果页，这个页面有"返回商家"的按钮，点击后会触发onResp，可以在这里重新跳转回店铺页面，以达到返回商家APP的目的
-            // 如果仅需要返回原页面，下面的代码只保留finish(); 这一行即可
-            Intent intent = new Intent(WXEntryActivity.this, YouzanActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
+           
             finish();
         }
     }
