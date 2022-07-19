@@ -78,9 +78,9 @@ public class WXEntryActivity extends BaseActivity implements IWXAPIEventHandler 
 
 }
 ```
-为了能返回原页面，需要检查下页面中WXEntryActivity 在manifest的声明：
-在 manifest 文件里面加上exported、taskAffinity及 launchMode 属性，其中 exported 设置为true，taskAffinity设置为你的包名，launchMode设置为singleTask
-下图为微信文档的示例（原文链接：https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Access_Guide/Android.html#jump2）
+为了能返回原页面，需要检查下页面中WXEntryActivity 在manifest的声明：</br>
+在 manifest 文件里面加上exported、taskAffinity及 launchMode 属性，其中 exported 设置为true，taskAffinity设置为你的包名，launchMode设置为singleTask</br>
+下图为微信文档的示例（原文链接：https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Access_Guide/Android.html#jump2）</br>
 ```
 <activity
     android:name=".wxapi.WXEntryActivity"
