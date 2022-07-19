@@ -39,8 +39,6 @@ YouzanBrowser().subscribe(new AbsWxPayEvent() {
  */
 fun jumpToWechat(context: Context, appId: String, path: String, miniprogramType: Int) {
     if (TextUtils.isEmpty(appId)) {
-        val map = HashMap<String, Boolean>()
-        map["isSuccess"] = false
         Toast.makeText(context, "小程序id为空，请检查！", Toast.LENGTH_SHORT).show()
         return
     }
@@ -55,11 +53,7 @@ fun jumpToWechat(context: Context, appId: String, path: String, miniprogramType:
         }
         req.miniprogramType = miniprogramType
         api.sendReq(req)
-        val map = HashMap<String, Boolean>()
-        map["isSuccess"] = true
     } else {
-        val map = HashMap<String, Boolean>()
-        map["isSuccess"] = false
         Toast.makeText(context, "跳转失败，请先安装微信！", Toast.LENGTH_SHORT).show()
     }
 }
