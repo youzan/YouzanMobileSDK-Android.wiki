@@ -68,6 +68,7 @@ public class WXEntryActivity extends BaseActivity implements IWXAPIEventHandler 
     public void onResp(BaseResp resp) {
         if (resp != null) {
             // 小程序支付完成后，会有个支付结果页，这个页面有"返回商家"的按钮，点击后会触发onResp，可以在这里重新跳转回店铺页面，以达到返回商家APP的目的
+            // 如果仅需要返回原页面，下面的代码只保留finish(); 这一行即可
             Intent intent = new Intent(WXEntryActivity.this, YouzanActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
@@ -76,4 +77,17 @@ public class WXEntryActivity extends BaseActivity implements IWXAPIEventHandler 
     }
 
 }
+```
+为了能返回原页面，需要检查下页面中WXEntryActivity 在manifest的声明：
+在 manifest 文件里面加上exported、taskAffinity及 launchMode 属性，其中 exported 设置为true，taskAffinity设置为你的包名，launchMode设置为singleTask
+下图为微信文档的示例（原文链接：https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Access_Guide/Android.html#jump2）
+```
+<activity
+    android:name=".wxapi.WXEntryActivity"
+    android:label="@string/app_name"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar"
+    android:exported="true"
+    android:taskAffinity="填写你的包名"
+    android:launchMode="singleTask">
+</activity>
 ```
