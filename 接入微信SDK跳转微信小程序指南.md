@@ -67,7 +67,6 @@ public class WXEntryActivity extends BaseActivity implements IWXAPIEventHandler 
     @Override
     public void onResp(BaseResp resp) {
         if (resp != null) {
-            // 小程序支付完成后，会有个支付结果页，这个页面有"返回商家"的按钮，点击后会触发onResp，可以在这里重新跳转回店铺页面，以达到返回商家APP的目的
            
             finish();
         }
