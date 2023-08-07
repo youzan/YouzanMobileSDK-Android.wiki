@@ -104,8 +104,13 @@ mView.loadUrl(url);
 
 现SDK内可供订阅的事件见[开放事件](开放事件)
 
-## sync(YouzanToken token)
+## sync(YouzanToken token)（目前不支持同步token）
 > 同步用户态
+可使用以下方式同步状态
+```
+  YouzanSDK.sync(context, token);
+  Browser.reload(data);
+```
 
 ***说明***:
 
@@ -168,7 +173,7 @@ public void onBackPressed() {
 
 ***说明***:
 
-在页面加载完成后, 调用本方法会触发[分享事件](开放事件#分享事件absshareevent)以获取当前页面的分享信息.
+在页面加载完成后, 调用本方法会向H5发送[分享事件](开放事件#分享事件absshareevent)以获取当前页面的分享信息.
 
 ## receiveFile(int requestCode, Intent data)
 > 传入文件选择数据
