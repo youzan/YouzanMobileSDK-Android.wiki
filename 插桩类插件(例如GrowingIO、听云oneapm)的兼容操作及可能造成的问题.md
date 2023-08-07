@@ -23,3 +23,8 @@ Callback.setWebViewClient(this, paramWebViewClient);
 ![](https://su.yzcdn.cn/youzanyun/appsdk/oneapm_rewrite_shouldIntercept.png)
 
 也就是说听云拦截了html的请求，采用URLConnection自己去请求后端，返回内容。在有赞的页面中，需要根据UA处理相应逻辑、返回正确页面。而听云的改写是完全没有考虑设置UA、Cookie等情况，故不能使用。
+
+
+3、编译问题
+若在接入到主工程发生了编译问题， 
+![](https://img01.yzcdn.cn/upload_files/2023/08/07/FruFH0OlO7TEvQEFw5pgIuvCfg78.png)
