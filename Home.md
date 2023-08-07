@@ -1,4 +1,4 @@
-# 有赞云 AppSDK Wiki
+# 有赞云 App SDK Wiki
 
 ***
 
