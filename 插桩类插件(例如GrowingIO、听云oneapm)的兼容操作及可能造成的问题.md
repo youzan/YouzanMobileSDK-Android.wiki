@@ -1,6 +1,6 @@
 在YouzanBrowser中，为了处理状态同步、资源加速等问题，重写了WebView、WebViewClient、WebChromeClient的一些方法。
 
-而GrowingIO、听云oneapm等插件为了能够自动收集页面数据也可能改写相关方法，由此可能造成不兼容的问题。
+而GrowingIO、听云oneapm、博睿数据(https://www.bonree.com/)等插件为了能够自动收集页面数据也可能改写相关方法，由此可能造成不兼容的问题。
 
 我们尽量分析了GrowingIO、听云oneapm等库，包括其不同版本的改写方式，做了兼容实现。所以一般情况下，用户不会遇到此类问题，但不排除有未尽情况，或者此类三方库后续版本变化又未实时发现的情况。
 
