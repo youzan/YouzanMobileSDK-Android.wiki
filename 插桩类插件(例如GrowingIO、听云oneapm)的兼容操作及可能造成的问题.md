@@ -26,5 +26,10 @@ Callback.setWebViewClient(this, paramWebViewClient);
 
 
 3、编译问题
-若在接入到主工程发生了编译问题， 
+若在接入到主工程发生了编译问题, 例如下图
 ![](https://img01.yzcdn.cn/upload_files/2023/08/07/FruFH0OlO7TEvQEFw5pgIuvCfg78.png)
+原因:
+由于插桩导致编译期代码发生变化导致编译失败
+解决方案：
+- 查阅插件对应的文档
+- 咨询插件方的技术支持
