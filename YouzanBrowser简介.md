@@ -15,6 +15,7 @@
     - [receiveFile(int requestCode, Intent data)](#receivefileint-requestcode-intent-data)
     - [getTitle()](#gettitle)
     - [getUrl()](#geturl)
+    - [setSaveImageListener()](#setSaveImageListener)
 
 <!-- /TOC -->
 
@@ -207,3 +208,13 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 在页面加载完成后([页面状态事件](开放事件#页面状态事件absstateevent)), 调用本方法才会返回正确数据.
 
+## setSaveImageListener()
+> 拦截图片保存功能, 根据业务判断是否需要该功能
+```
+ view.setSaveImageListener(new SaveImageListener() {
+            @Override
+            public boolean onSaveImage(WebView.HitTestResult result) throws ActivityNotFoundException {
+           return true 
+            }
+        });
+```
